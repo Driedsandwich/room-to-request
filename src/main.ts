@@ -77,7 +77,7 @@ function showDraft() {
   sampleSummary.textContent = sampleCount
     ? `${sampleCount} request${sampleCount === 1 ? '' : 's'} in the sample draft below.`
     : '';
-  draftSource.textContent = draft?.source === 'sample' ? 'Fictional sample · generated on CPU'
+  draftSource.textContent = draft?.source === 'sample' ? 'Sample · generated on CPU'
     : draft?.source === 'live' ? 'Generated on this device · review before sharing'
     : fictional && getSelection().length ? 'CPU sample generation is required.'
     : '';
@@ -164,7 +164,7 @@ function loadSample(scroll: boolean) {
   review();
   applySampleDraft();
   showDraft();
-  status.textContent = sampleSummary.textContent || 'Fictional sample loaded.';
+  status.textContent = sampleSummary.textContent || 'Sample loaded.';
   if (scroll) {
     element('output-title').focus({ preventScroll: true });
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

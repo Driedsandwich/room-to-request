@@ -12,7 +12,7 @@ try {
   });
   await desktop.screenshot({ path: 'screens/01-start.png', fullPage: true });
   const start = performance.now();
-  await desktop.getByRole('button', { name: /Try a fictional sample/ }).click();
+  await desktop.getByRole('button', { name: /Try a sample/ }).click();
   await desktop.locator('#draft-content').waitFor({ state: 'visible' });
   console.log(JSON.stringify({ browser: browser.version(), ...initial, sampleClickToVisibleMs: performance.now() - start }, null, 2));
   await desktop.screenshot({ path: 'screens/02-work.png', fullPage: true });
@@ -22,7 +22,7 @@ try {
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await mobile.goto(baseURL);
-  await mobile.getByRole('button', { name: /Try a fictional sample/ }).click();
+  await mobile.getByRole('button', { name: /Try a sample/ }).click();
   await mobile.locator('#draft-content').waitFor({ state: 'visible' });
   await mobile.screenshot({ path: 'screens/04-mobile.png', fullPage: true });
 } finally {

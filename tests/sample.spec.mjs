@@ -20,7 +20,7 @@ test('sample, exclusion, checkboxes, clipboard, clear, and no text traffic', asy
   await expect(page.getByText('Sample mode', { exact: true })).toBeVisible();
   const summary = page.locator('#sample-summary');
   await expect(summary).toBeHidden();
-  await page.getByRole('button', { name: /Try a fictional sample/ }).click();
+  await page.getByRole('button', { name: /Try a sample/ }).click();
   await expect(summary).toHaveText('3 requests in the sample draft below.');
   await expect(summary).toBeInViewport();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
@@ -56,7 +56,7 @@ test('sample, exclusion, checkboxes, clipboard, clear, and no text traffic', asy
 test('a mobile sample switches from work to school and leaves no saved input', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  await page.getByRole('button', { name: /Try a fictional sample/ }).click();
+  await page.getByRole('button', { name: /Try a sample/ }).click();
   await expect(page.getByRole('heading', { name: 'Shareable draft' })).toBeInViewport();
   await expect(page.locator('#sample-summary')).toBeInViewport();
   await page.getByText('School', { exact: true }).click();
@@ -89,8 +89,8 @@ test('without WebGPU, custom notes are reviewed locally and the sample still wor
   await expect(page.getByRole('button', { name: /Write draft/ })).toBeDisabled();
   await page.reload();
   await expect(note).toHaveValue('');
-  await page.getByRole('button', { name: /Try a fictional sample/ }).click();
-  await expect(page.getByText('Fictional sample · generated on CPU')).toBeVisible();
+  await page.getByRole('button', { name: /Try a sample/ }).click();
+  await expect(page.getByText('Sample · generated on CPU')).toBeVisible();
   await expect(page.locator('#draft-content')).toContainText('small fan');
 });
 
@@ -105,7 +105,7 @@ test('subdirectory exposes the agent discovery files', async ({ page, request, b
   expect(await notes.text()).toContain('MCP stdio');
 });
 
-test('the fictional draft is available during loading and local AI opens custom drafting', async ({ page }) => {
+test('the sample draft is available during loading and local AI opens custom drafting', async ({ page }) => {
   await page.goto('./');
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'gpu', {
@@ -134,7 +134,7 @@ test('the fictional draft is available during loading and local AI opens custom 
   try {
     await page.getByRole('button', { name: 'Enable local AI' }).click();
     await expect(page.getByText('Sample mode · loading')).toBeVisible();
-    await page.getByRole('button', { name: /Try a fictional sample/ }).click();
+    await page.getByRole('button', { name: /Try a sample/ }).click();
     await expect(page.locator('#draft-content')).toContainText('small fan');
   } finally {
     resume();

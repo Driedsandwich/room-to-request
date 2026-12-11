@@ -6,15 +6,15 @@ When menopause disrupts a meeting, a woman may find it hard to ask for a practic
 
 ## Try it in 30 seconds
 
-1. Press **Try a fictional sample**. The page brings the draft into view and shows how many requests are in it. On desktop, the private note and the manager-facing draft appear side by side.
+1. Press **Try a sample**. The page brings the draft into view and shows how many requests are in it. On desktop, the private note and the manager-facing draft appear side by side.
 2. Look for the struck-through health term under **Left out of the draft**. Uncheck **Use a small fan** and watch that sentence disappear from the draft.
-3. Select **School** for the fictional teacher version. **Clear note** removes the note, exclusions, checked adjustments and draft from the tab.
+3. Select **School** for the teacher-facing sample. **Clear note** removes the note, exclusions, checked adjustments and draft from the tab.
 
 ## Draft a request on your device
 
 Choose **Work** or **School** and describe the practical changes in English. Click **Review suggested requests**, check the items you want and add any supported changes the rules missed. Click **Enable local AI**, then **Write draft** when the model is ready. Review the draft before copying it. You decide where to paste it.
 
-In **Sample mode**, you can try a fictional draft or review suggested requests from your own note right away. Enable local AI to write a new draft from your own note on this device. The first model download is about 350 MB, including MLC model shards totaling 335,372,288 bytes. The page stays in Sample mode while the model loads and when the browser lacks compatible WebGPU. Live drafting requires secure-context WebGPU with `shader-f16`.
+In **Sample mode**, you can try a sample draft or review suggested requests from your own note right away. Enable local AI to write a new draft from your own note on this device. The first model download is about 350 MB, including MLC model shards totaling 335,372,288 bytes. The page stays in Sample mode while the model loads and when the browser lacks compatible WebGPU. Live drafting requires secure-context WebGPU with `shader-f16`.
 
 ## Where AI fits
 
@@ -24,7 +24,7 @@ In **Sample mode**, you can try a fictional draft or review suggested requests f
 
 No account, server inference, key, tracking, ad, or remote font is used. Apart from loading the static site, the app contacts outside hosts only when fetching model artifacts after you enable local AI. Model artifacts may be cached in your browser. The note and the draft stay on your device and clear from the app when you reload or close the tab. **Copy draft** puts the subject and message on your device’s clipboard. Nothing is sent to the recipient.
 
-## How the fictional samples were made
+## How the samples were made
 
 The two answers in `src/sample-drafts.json` were generated on an Intel N100 CPU from the official Qwen/Qwen3-0.6B checkpoint, the same upstream model identified by the MLC model card. The CPU run used FP32 and greedy decoding in non-thinking mode, constrained to the same allowed sentences as browser decoding. The quantized browser model can make other valid choices. Unchecking an item in a sample reassembles only the stored model sentences that apply. [Pinned CPU checkpoint](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca).
 
@@ -57,7 +57,7 @@ After you review and upload the project, choose **GitHub Actions** as the source
 
 ## Local agent tools
 
-The page head links to [llms.txt](./public/llms.txt) and [agent.json](./public/agent.json). They are served at the site's root path, including under `/<repo>/`. Both Node interfaces import `src/rules.mjs` directly. Their JSON output contains request IDs and labels and any matched terms. Use fictional text when testing an agent client.
+The page head links to [llms.txt](./public/llms.txt) and [agent.json](./public/agent.json). They are served at the site's root path, including under `/<repo>/`. Both Node interfaces import `src/rules.mjs` directly. Their JSON output contains request IDs and labels and any matched terms. Use sample text when testing an agent client.
 
 ```sh
 node scripts/cli.mjs <<'JSON'
@@ -82,7 +82,7 @@ Call `analyze_adjustments` with the same JSON fields. The server returns `audien
 
 ## Scope and limits
 
-All examples are fictional. This is a writing aid for everyday requests. It offers no diagnoses, medical or legal advice, or guarantees of safety, approval or other outcomes. The rule vocabulary covers seven request types and can miss English phrasing or recognize it in the wrong context. The excluded-terms list only shows known matches. The draft always uses approved neutral wording and you should review it before sharing.
+This is a writing aid for everyday requests. It offers no diagnoses, medical or legal advice, or guarantees of safety, approval or other outcomes. The rule vocabulary covers seven request types and can miss English phrasing or recognize it in the wrong context. The excluded-terms list only shows known matches. The draft always uses approved neutral wording and you should review it before sharing.
 
 ## AI disclosure and licenses
 
@@ -100,6 +100,6 @@ AI tools assisted with the code, visual concepts and documentation. The design b
 
 ## Submission description
 
-**Room to Request** helps women navigating menopause at work and students asking for a change in class turn private notes into practical requests. Try one fictional note to see which health terms stay behind, choose adjustments such as seating or airflow, and get a short draft addressed to a manager or teacher. The free app runs its checklist and language model on the device. The rules are also available through a local CLI and MCP tool.
+**Room to Request** helps women navigating menopause at work and students asking for a change in class turn private notes into practical requests. Try a sample note to see which health terms stay behind, choose adjustments such as seating or airflow, and get a short draft addressed to a manager or teacher. The free app runs its checklist and language model on the device. The rules are also available through a local CLI and MCP tool.
 
 **Category** — Women's Health & Wellness. **AI disclosure** — AI tools assisted development and design. A small Qwen3 model drafts the wording locally.
