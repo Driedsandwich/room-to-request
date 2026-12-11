@@ -17,8 +17,13 @@
     <div class="shell header-inner">
       <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span>Room to Request</div>
       <div class="model-controls">
-        <span class="mode" id="mode"><span aria-hidden="true" class="dot"></span><span id="mode-label">Sample mode</span></span>
-        <button class="button small" id="enable-ai" aria-describedby="model-note" type="button">Enable local AI</button>
+        <div class="model-actions">
+          <span class="mode" id="mode"><span aria-hidden="true" class="dot"></span><span id="mode-label">Sample mode</span></span>
+          <button class="button small" id="enable-ai" aria-describedby="download-note mode-note" type="button">Enable local AI</button>
+          <p id="download-note">Downloads about 350 MB on first use.</p>
+        </div>
+        <p id="mode-note">Check your own note for suggested requests in Sample mode. To draft from your note, enable local AI (WebGPU).</p>
+        <p id="model-error" hidden>Local AI couldn’t load here. It needs a browser and device that support WebGPU.</p>
       </div>
     </div>
   </header>
@@ -48,9 +53,10 @@
         </div>
         <div class="note-frame">
           <label class="visually-hidden" for="note">Your private note</label>
-          <textarea id="note" maxlength="1000" placeholder="For example, I’d like to sit near the door and give my update earlier." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-          <div class="note-meta"><span id="note-origin">Held in this tab</span><span id="count">0 / 1,000</span></div>
+          <textarea id="note" aria-describedby="note-privacy" maxlength="1000" placeholder="For example, I’d like to sit near the door and give my update earlier." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div class="note-meta"><span id="note-origin" hidden>Fictional sample</span><span id="count">0 / 1,000</span></div>
         </div>
+        <p class="control-note" id="note-privacy">Your note stays on this device and clears when you reload or close this tab.</p>
         <div id="review" hidden>
           <div class="redaction" id="redaction" hidden>
             <span>Left out of the draft</span>
@@ -66,10 +72,11 @@
           </details>
         </div>
         <div class="input-actions">
-          <button class="button action" id="review-button" type="button" disabled>Review adjustments</button>
-          <button class="button primary" id="write-draft" type="button" hidden>Write draft <span class="arrow" aria-hidden="true"></span></button>
+          <button class="button action" id="review-button" type="button" disabled>Review suggested requests</button>
+          <button class="button primary" id="write-draft" aria-describedby="write-note" type="button" hidden>Write draft <span class="arrow" aria-hidden="true"></span></button>
           <button class="button plain" id="clear" type="button" disabled>Clear note</button>
         </div>
+        <p class="control-note" id="write-note" hidden>Uses your selected requests to write a draft on this device.</p>
         <p class="form-message" id="review-message" hidden></p>
       </section>
       <section class="card output-card" id="output-card" aria-labelledby="output-title" aria-busy="false">
@@ -78,8 +85,10 @@
             <h2 id="output-title" tabindex="-1">Shareable draft</h2>
             <p>Review before you copy.</p>
           </div>
-          <button class="button small" id="copy" type="button" disabled><span class="copy-icon" aria-hidden="true"></span>Copy draft</button>
+          <button class="button small" id="copy" aria-describedby="copy-note" type="button" disabled><span class="copy-icon" aria-hidden="true"></span>Copy draft</button>
         </div>
+        <p class="control-note" id="copy-note">Copies the subject and message. Nothing is sent to the recipient.</p>
+        <p class="sample-summary" id="sample-summary" hidden></p>
         <div class="letter">
           <p class="recipient" id="recipient">To your manager</p>
           <h3 id="subject">A small adjustment for meetings</h3>
@@ -90,11 +99,10 @@
             <div class="draft-lines" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
         </div>
-        <p class="source" id="draft-source">Only the shareable draft goes to your clipboard.</p>
+        <p class="source" id="draft-source" hidden></p>
       </section>
     </div>
     <div class="footnote">
-      <p id="model-note">Local AI needs WebGPU and an initial model download of about 350 MB.</p>
       <a href="./llms.txt">Agent tools</a>
     </div>
     <progress id="model-progress" aria-label="Loading the local model" max="1" hidden></progress>

@@ -6,15 +6,15 @@ When menopause disrupts a meeting, a woman may find it hard to ask for a practic
 
 ## Try it in 30 seconds
 
-1. Press **Try a fictional sample**. The private note and a manager-facing draft will appear side by side on desktop. On mobile, the draft scrolls into view.
+1. Press **Try a fictional sample**. The page brings the draft into view and shows how many requests are in it. On desktop, the private note and the manager-facing draft appear side by side.
 2. Look for the struck-through health term under **Left out of the draft**. Uncheck **Use a small fan** and watch that sentence disappear from the draft.
 3. Select **School** for the fictional teacher version. **Clear note** removes the note, exclusions, checked adjustments and draft from the tab.
 
 ## Draft a request on your device
 
-Choose **Work** or **School** and describe the practical changes in English. Click **Review adjustments**, check the items you want and add any supported changes the rules missed. Click **Enable local AI** once, then **Write draft** when the model is ready. Review the resulting note before copying it. You decide where to paste it.
+Choose **Work** or **School** and describe the practical changes in English. Click **Review suggested requests**, check the items you want and add any supported changes the rules missed. Click **Enable local AI**, then **Write draft** when the model is ready. Review the draft before copying it. You decide where to paste it.
 
-The page starts in **Sample mode** and stays there during model loading and on browsers without compatible WebGPU. You can always use the fictional samples and review the checklist for a custom note. Generating a new custom draft requires the local model. Live drafting requires secure-context WebGPU with `shader-f16` and a first download of roughly 350 MB, including MLC model shards totaling 335,372,288 bytes.
+In **Sample mode**, you can try a fictional draft or review suggested requests from your own note right away. Enable local AI to write a new draft from your own note on this device. The first model download is about 350 MB, including MLC model shards totaling 335,372,288 bytes. The page stays in Sample mode while the model loads and when the browser lacks compatible WebGPU. Live drafting requires secure-context WebGPU with `shader-f16`.
 
 ## Where AI fits
 
@@ -22,7 +22,7 @@ The page starts in **Sample mode** and stays there during model loading and on b
 - WebLLM runs the text model in a browser worker. The model receives only the selected neutral adjustments, approved wording options and a work or school setting. It chooses an opening, a sentence per selected adjustment, and a closing. A schema constrains decoding and a second exact match validates the result before rendering.
 - Selected WebLLM 0.2.89 preset `Qwen3-0.6B-q4f16_1-MLC` (0.6B parameters, 1,403.34 MB catalog-estimated VRAM) for instruction following with a compact footprint. Passed over `Qwen2.5-0.5B-Instruct-q4f16_1-MLC` (smaller, older instruct model) and `Qwen3-0.6B-q4f32_1-MLC` (1,924.98 MB catalog estimate). [Published WebLLM package](https://www.npmjs.com/package/@mlc-ai/web-llm/v/0.2.89), [Qwen model card](https://huggingface.co/Qwen/Qwen3-0.6B), [MLC package](https://huggingface.co/mlc-ai/Qwen3-0.6B-q4f16_1-MLC).
 
-No account, server inference, key, tracking, ad, or remote font is used. Apart from loading the static site, the app contacts outside hosts only when fetching model artifacts after you enable local AI. Model artifacts may be cached in your browser. Note and draft text are held in memory only. Copying puts the shareable wording on your device’s clipboard.
+No account, server inference, key, tracking, ad, or remote font is used. Apart from loading the static site, the app contacts outside hosts only when fetching model artifacts after you enable local AI. Model artifacts may be cached in your browser. The note and the draft stay on your device and clear from the app when you reload or close the tab. **Copy draft** puts the subject and message on your device’s clipboard. Nothing is sent to the recipient.
 
 ## How the fictional samples were made
 
@@ -51,7 +51,7 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-Use Node 22.13+ or a newer supported Node release. For development, start Vite with `npm run dev`. The Playwright suite serves the built files under `/room-to-request/`. To preview the committed build without rebuilding, run `node tests/serve-dist.mjs` and open `http://127.0.0.1:4173/room-to-request/`. A machine with an installed Chromium can set `CHROMIUM_EXECUTABLE` when running the browser tests.
+Use Node 22.13+ or a newer supported Node release. For development, start Vite with `npm run dev`. The Playwright suite serves the built files under `/room-to-request/`. To preview an existing build, run `node tests/serve-dist.mjs` and open `http://127.0.0.1:4173/room-to-request/`. A machine with an installed Chromium can set `CHROMIUM_EXECUTABLE` when running the browser tests.
 
 After you review and upload the project, choose **GitHub Actions** as the source in the repository’s **Settings → Pages**. Run **Deploy Room to Request to Pages** from the Actions tab. The included workflow builds and uploads only `dist/` when manually dispatched. It reports the public site URL on successful deployment. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 

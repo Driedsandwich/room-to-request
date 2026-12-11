@@ -23,12 +23,14 @@ const writeButton = element<HTMLButtonElement>('write-draft');
 const copyButton = element<HTMLButtonElement>('copy');
 const enableButton = element<HTMLButtonElement>('enable-ai');
 const progress = element<HTMLProgressElement>('model-progress');
+const modelError = element('model-error');
 const chips = element('removed-terms');
 const adjustList = element('adjustment-list');
 const moreList = element('more-list');
 const moreDetails = element<HTMLDetailsElement>('more-adjustments');
 const output = element('draft-content');
 const outputCard = element('output-card');
+const sampleSummary = element('sample-summary');
 const mode = element('mode');
 const modeLabel = element('mode-label');
 const status = element('announcement');
@@ -70,19 +72,26 @@ function showDraft() {
   output.textContent = draft?.body ?? '';
   outputCard.setAttribute('aria-busy', String(generating));
   copyButton.disabled = !draft;
+  const sampleCount = draft?.source === 'sample' ? selected.size : 0;
+  sampleSummary.hidden = !sampleCount;
+  sampleSummary.textContent = sampleCount
+    ? `${sampleCount} request${sampleCount === 1 ? '' : 's'} in the sample draft below.`
+    : '';
   draftSource.textContent = draft?.source === 'sample' ? 'Fictional sample · generated on CPU'
     : draft?.source === 'live' ? 'Generated on this device · review before sharing'
     : fictional && getSelection().length ? 'CPU sample generation is required.'
-    : 'Only the shareable draft goes to your clipboard.';
+    : '';
+  draftSource.hidden = !draftSource.textContent;
 }
 
 function showControls() {
   reviewButton.disabled = !note.value.trim() || Boolean(analysis);
   reviewButton.hidden = Boolean(analysis);
   clearButton.disabled = !note.value;
-  element('note-origin').textContent = fictional ? 'Fictional sample' : 'Held in this tab';
+  element('note-origin').hidden = !fictional;
   element('count').textContent = `${note.value.length} / 1,000`;
   writeButton.hidden = !analysis || fictional;
+  element('write-note').hidden = writeButton.hidden;
   writeButton.disabled = !selected.size || !ai || generating;
   const guidance = analysis && !fictional && !ai
     ? 'Enable local AI to write a draft from your choices.'
@@ -155,10 +164,11 @@ function loadSample(scroll: boolean) {
   review();
   applySampleDraft();
   showDraft();
-  status.textContent = draft ? 'Fictional sample loaded. Shareable draft ready.' : 'Fictional sample loaded.';
-  if (scroll && window.matchMedia('(max-width: 760px)').matches) {
+  status.textContent = sampleSummary.textContent || 'Fictional sample loaded.';
+  if (scroll) {
     element('output-title').focus({ preventScroll: true });
-    outputCard.scrollIntoView({ block: 'start' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    outputCard.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 }
 
@@ -204,6 +214,7 @@ enableButton.addEventListener('click', async () => {
   if (loading || ai) return;
   loading = true;
   enableButton.disabled = true;
+  modelError.hidden = true;
   modeLabel.textContent = 'Sample mode · loading';
   progress.hidden = false;
   progress.removeAttribute('value');
@@ -222,10 +233,12 @@ enableButton.addEventListener('click', async () => {
     mode.dataset.ready = 'true';
     modeLabel.textContent = 'Local AI ready';
     enableButton.hidden = true;
+    element('download-note').hidden = true;
+    element('mode-note').textContent = 'Write a draft from your own note on this device.';
     status.textContent = 'Local AI is ready.';
   } catch {
     modeLabel.textContent = 'Sample mode';
-    element('model-note').textContent = 'Local AI couldn’t load here. Try a WebGPU device with shader-f16, or use the fictional sample.';
+    modelError.hidden = false;
     enableButton.textContent = 'Retry local AI';
     enableButton.disabled = false;
     status.textContent = 'Local AI could not load. Sample mode is available.';
