@@ -51,6 +51,8 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
+`npm run build` type-checks the TypeScript (`tsc --noEmit`) before Vite builds the site.
+
 Use Node 22.13+ or a newer supported Node release. For development, start Vite with `npm run dev`. The Playwright suite serves the built files under `/room-to-request/`. To preview an existing build, run `node tests/serve-dist.mjs` and open `http://127.0.0.1:4173/room-to-request/`. A machine with an installed Chromium can set `CHROMIUM_EXECUTABLE` when running the browser tests.
 
 After you review and upload the project, choose **GitHub Actions** as the source in the repository’s **Settings → Pages**. Run **Deploy Room to Request to Pages** from the Actions tab. The included workflow builds and uploads only `dist/` when manually dispatched. It reports the public site URL on successful deployment. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
