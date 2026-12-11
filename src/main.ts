@@ -41,7 +41,7 @@ const allIds = Object.keys(catalog) as RequestId[];
 const selected = new Set<RequestId>();
 const audienceControls = document.querySelectorAll<HTMLInputElement>('input[name="audience"]');
 let audience: Audience = 'work';
-let fictional = false;
+let isSample = false;
 let analysis: Analysis | undefined;
 let draft: Draft | undefined;
 let ai: AI | undefined;
@@ -61,8 +61,8 @@ function getSelection() {
 
 function showDraft() {
   const message = generating ? 'Writing on this device…'
-    : fictional && !getSelection().length ? 'Select an adjustment to see the sample draft.'
-    : fictional ? 'Sample draft unavailable.'
+    : isSample && !getSelection().length ? 'Select an adjustment to see the sample draft.'
+    : isSample ? 'Sample draft unavailable.'
     : 'Your request will appear here.';
   element('recipient').textContent = audience === 'work' ? 'To your manager' : 'To your teacher';
   element('subject').textContent = audiences[audience].subject;
@@ -79,7 +79,7 @@ function showDraft() {
     : '';
   draftSource.textContent = draft?.source === 'sample' ? 'Sample · generated on CPU'
     : draft?.source === 'live' ? 'Generated on this device · review before sharing'
-    : fictional && getSelection().length ? 'CPU sample generation is required.'
+    : isSample && getSelection().length ? 'CPU sample generation is required.'
     : '';
   draftSource.hidden = !draftSource.textContent;
 }
@@ -88,12 +88,12 @@ function showControls() {
   reviewButton.disabled = !note.value.trim() || Boolean(analysis);
   reviewButton.hidden = Boolean(analysis);
   clearButton.disabled = !note.value;
-  element('note-origin').hidden = !fictional;
+  element('note-origin').hidden = !isSample;
   element('count').textContent = `${note.value.length} / 1,000`;
-  writeButton.hidden = !analysis || fictional;
+  writeButton.hidden = !analysis || isSample;
   element('write-note').hidden = writeButton.hidden;
   writeButton.disabled = !selected.size || !ai || generating;
-  const guidance = analysis && !fictional && !ai
+  const guidance = analysis && !isSample && !ai
     ? 'Enable local AI to write a draft from your choices.'
     : '';
   reviewMessage.hidden = !guidance;
@@ -115,7 +115,7 @@ function makeOption(id: RequestId) {
     if (checkbox.checked) selected.add(id);
     else selected.delete(id);
     clearDraft();
-    if (fictional) applySampleDraft();
+    if (isSample) applySampleDraft();
     showControls();
     showDraft();
   });
@@ -145,7 +145,7 @@ function showAnalysis() {
     adjustList.append(empty);
   }
   moreDetails.open = Boolean(analysis && !proposed.length);
-  moreDetails.hidden = fictional || !analysis;
+  moreDetails.hidden = isSample || !analysis;
   moreList.replaceChildren(...allIds.filter((id) => !selected.has(id)).map(makeOption));
 }
 
@@ -159,7 +159,7 @@ function review() {
 
 function loadSample(scroll: boolean) {
   clearDraft();
-  fictional = true;
+  isSample = true;
   note.value = fixtures[audience];
   review();
   applySampleDraft();
@@ -174,7 +174,7 @@ function loadSample(scroll: boolean) {
 
 trySample.addEventListener('click', () => loadSample(true));
 note.addEventListener('input', () => {
-  fictional = false;
+  isSample = false;
   analysis = undefined;
   selected.clear();
   clearDraft();
@@ -194,7 +194,7 @@ for (const control of audienceControls) {
     if (!control.checked) return;
     audience = control.value as Audience;
     clearDraft();
-    if (fictional) {
+    if (isSample) {
       loadSample(false);
     } else {
       showControls();
@@ -251,7 +251,7 @@ enableButton.addEventListener('click', async () => {
 
 writeButton.addEventListener('click', async () => {
   const ids = getSelection();
-  if (!ai || generating || !ids.length || !analysis || fictional) return;
+  if (!ai || generating || !ids.length || !analysis || isSample) return;
   clearDraft();
   const job = revision;
   const target = audience;
