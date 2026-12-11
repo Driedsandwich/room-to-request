@@ -1,0 +1,10 @@
+# Room to Request
+
+> A free, private browser workspace for writing everyday adjustments to a manager or teacher. Competition category: Women's Health & Wellness.
+
+- [Agent manifest](./agent.json): Input and output schemas and local invocation.
+- [Browser demo](./): Press “Try a fictional sample” to compare a private note with a shareable draft.
+
+## Local tool
+
+`analyze_adjustments` accepts a short English note and a work or school audience. It returns suggested request IDs and labels, plus matched health terms kept out of the draft. The same deterministic rule module serves the page, Node CLI, and local MCP stdio server. The static site has no inference or agent endpoint. Use fictional text when testing an agent client.

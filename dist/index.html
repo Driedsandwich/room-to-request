@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write a practical request for work or school, with your private notes kept on this device.">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="alternate" href="./llms.txt" type="text/plain" title="AI tool documentation">
+  <link rel="alternate" href="./agent.json" type="application/json" title="Agent tool manifest">
+  <title>Room to Request</title>
+  <script type="module" crossorigin src="./assets/index-C6obcR8g.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CThLYpzA.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span>Room to Request</div>
+      <div class="model-controls">
+        <span class="mode" id="mode"><span aria-hidden="true" class="dot"></span><span id="mode-label">Sample mode</span></span>
+        <button class="button small" id="enable-ai" aria-describedby="model-note" type="button">Enable local AI</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Ask for what helps.</h1>
+        <p>For women navigating menopause at work and students who need a change in class. Turn a private note into a clear request for your manager or teacher.</p>
+      </div>
+      <div class="hero-action">
+        <button class="button primary try" id="try-sample" type="button">Try a fictional sample <span class="arrow down" aria-hidden="true"></span></button>
+        <p class="privacy"><span class="lock-icon" aria-hidden="true"></span>Your text stays on this device. Free to use.</p>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="card-header">
+          <div>
+            <h2 id="input-title">Private note</h2>
+            <p>Describe what would help you take part.</p>
+          </div>
+          <fieldset class="segmented">
+            <legend class="visually-hidden">Request setting</legend>
+            <label><input type="radio" name="audience" value="work" checked><span>Work</span></label>
+            <label><input type="radio" name="audience" value="school"><span>School</span></label>
+          </fieldset>
+        </div>
+        <div class="note-frame">
+          <label class="visually-hidden" for="note">Your private note</label>
+          <textarea id="note" maxlength="1000" placeholder="For example, I’d like to sit near the door and give my update earlier." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div class="note-meta"><span id="note-origin">Held in this tab</span><span id="count">0 / 1,000</span></div>
+        </div>
+        <div id="review" hidden>
+          <div class="redaction" id="redaction" hidden>
+            <span>Left out of the draft</span>
+            <ul id="removed-terms" aria-label="Excluded health terms"></ul>
+          </div>
+          <fieldset class="adjustments">
+            <legend>Adjustments to ask for</legend>
+            <div id="adjustment-list"></div>
+          </fieldset>
+          <details id="more-adjustments">
+            <summary>Add other adjustments</summary>
+            <div class="more-list" id="more-list"></div>
+          </details>
+        </div>
+        <div class="input-actions">
+          <button class="button action" id="review-button" type="button" disabled>Review adjustments</button>
+          <button class="button primary" id="write-draft" type="button" hidden>Write draft <span class="arrow" aria-hidden="true"></span></button>
+          <button class="button plain" id="clear" type="button" disabled>Clear note</button>
+        </div>
+        <p class="form-message" id="review-message" hidden></p>
+      </section>
+      <section class="card output-card" id="output-card" aria-labelledby="output-title" aria-busy="false">
+        <div class="card-header">
+          <div>
+            <h2 id="output-title" tabindex="-1">Shareable draft</h2>
+            <p>Review before you copy.</p>
+          </div>
+          <button class="button small" id="copy" type="button" disabled><span class="copy-icon" aria-hidden="true"></span>Copy draft</button>
+        </div>
+        <div class="letter">
+          <p class="recipient" id="recipient">To your manager</p>
+          <h3 id="subject">A small adjustment for meetings</h3>
+          <div class="letter-divider"></div>
+          <div id="draft-content" hidden></div>
+          <div class="empty-state" id="draft-empty">
+            <p id="empty-message">Your request will appear here.</p>
+            <div class="draft-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <p class="source" id="draft-source">Only the shareable draft goes to your clipboard.</p>
+      </section>
+    </div>
+    <div class="footnote">
+      <p id="model-note">Local AI needs WebGPU and an initial model download of about 350 MB.</p>
+      <a href="./llms.txt">Agent tools</a>
+    </div>
+    <progress id="model-progress" aria-label="Loading the local model" max="1" hidden></progress>
+    <div id="announcement" role="status" class="visually-hidden"></div>
+  </main>
+</body>
+</html>

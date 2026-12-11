@@ -1,0 +1,16 @@
+{
+  "work": {
+    "opening": "Could we discuss a few adjustments for meetings?",
+    "seat_near_exit": "Would it be possible to sit near the door?",
+    "fan": "Could I use a small fan at my seat?",
+    "speak_earlier": "Could I speak earlier during meetings?",
+    "closing": "Thank you for taking the time to consider this."
+  },
+  "school": {
+    "opening": "Could we discuss a few adjustments for class?",
+    "seat_near_exit": "Could I sit near the door?",
+    "brief_break": "Could I take a brief break during class if needed?",
+    "written_materials": "Could I get the materials before class?",
+    "closing": "Thank you for taking the time to consider this."
+  }
+}

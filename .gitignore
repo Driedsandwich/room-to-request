@@ -1,0 +1,8 @@
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
+.venv/
+*.safetensors
+*.gguf
+*.onnx
