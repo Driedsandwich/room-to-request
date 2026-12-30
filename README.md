@@ -6,7 +6,7 @@ When menopause disrupts a meeting, a woman may find it hard to ask for a practic
 
 ## Try it in 30 seconds
 
-1. Press **Try a sample**. The page brings the draft into view and shows how many requests are in it. On desktop, the private note and the manager-facing draft appear side by side.
+1. Open [Room to Request](https://driedsandwich.github.io/room-to-request/) and press **Try a sample**. The page brings the draft into view and shows how many requests are in it. On desktop, the private note and the manager-facing draft appear side by side.
 2. Look for the struck-through health term under **Left out of the draft**. Uncheck **Use a small fan** and watch that sentence disappear from the draft.
 3. Select **School** for the teacher-facing sample. **Clear note** removes the note, exclusions, checked adjustments and draft from the tab.
 
@@ -55,7 +55,7 @@ npm run test:e2e
 
 Use Node 22.13+ or a newer supported Node release. For development, start Vite with `npm run dev`. The Playwright suite serves the built files under `/room-to-request/`. To preview an existing build, run `node tests/serve-dist.mjs` and open `http://127.0.0.1:4173/room-to-request/`. A machine with an installed Chromium can set `CHROMIUM_EXECUTABLE` when running the browser tests.
 
-After you review and upload the project, choose **GitHub Actions** as the source in the repository’s **Settings → Pages**. Run **Deploy Room to Request to Pages** from the Actions tab. The included workflow builds and uploads only `dist/` when manually dispatched. It reports the public site URL on successful deployment. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+To host your own copy, choose **GitHub Actions** as the source in the repository’s **Settings → Pages**. Run **Deploy Room to Request to Pages** from the Actions tab. The included workflow builds and uploads only `dist/` when manually dispatched. It reports the public site URL on successful deployment. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Local agent tools
 
@@ -96,12 +96,6 @@ AI tools assisted with the code, visual concepts and documentation. The design b
 | Qwen3-0.6B source and its MLC quantization | [Apache-2.0](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE) |
 | WebLLM and its MLC runtime | [Apache-2.0](./public/web-llm-LICENSE.txt) |
 | MCP TypeScript SDK and Zod | [MIT](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE), [MIT](https://github.com/colinhacks/zod/blob/main/LICENSE) |
-| Vite | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE.md) |
+| Vite | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) |
 | TypeScript and Playwright | [Apache-2.0](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt), [Apache-2.0](https://github.com/microsoft/playwright/blob/main/LICENSE) |
 | CPU sample tooling, Transformers and PyTorch | [Apache-2.0](https://github.com/huggingface/transformers/blob/main/LICENSE), [BSD-3-Clause](https://github.com/pytorch/pytorch/blob/main/LICENSE) |
-
-## Submission description
-
-**Room to Request** helps women navigating menopause at work and students asking for a change in class turn private notes into practical requests. Try a sample note to see which health terms stay behind, choose adjustments such as seating or airflow, and get a short draft addressed to a manager or teacher. The free app runs its checklist and language model on the device. The rules are also available through a local CLI and MCP tool.
-
-**Category** — Women's Health & Wellness. **AI disclosure** — AI tools assisted development and design. A small Qwen3 model drafts the wording locally.
